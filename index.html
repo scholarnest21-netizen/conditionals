@@ -1,0 +1,1272 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--ink2:#4a4a6a;--ink3:#8888aa;
+  --bg:#f7f6ff;--card:#ffffff;--border:rgba(80,60,180,0.12);
+  --accent:#5236c8;--accent2:#8b5cf6;--accent3:#06b6d4;
+  --green:#059669;--orange:#ea580c;--red:#dc2626;
+  --yellow:#d97706;--pink:#be185d;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#e8e6ff;--ink2:#b0aed4;--ink3:#7070a0;--bg:#0f0e1a;--card:#1a1830;--border:rgba(130,110,255,0.18);--accent:#8b6fff;--accent2:#a78bfa;--accent3:#22d3ee;--green:#34d399;--orange:#fb923c;--red:#f87171;--yellow:#fbbf24;--pink:#f472b6}
+}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:100;background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:0;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--accent);text-decoration:none;flex-shrink:0}
+.logo svg{width:32px;height:32px}
+.navlinks{display:flex;gap:2px;overflow-x:auto;margin-left:20px;flex:1}
+.navlinks a{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:all .2s}
+.navlinks a:hover,.navlinks a.active{background:var(--accent);color:#fff}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 50%,var(--accent3) 100%);padding:56px 32px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.2);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;letter-spacing:1px;margin-bottom:16px}
+.hero h1{color:#fff;font-size:36px;font-weight:800;margin-bottom:12px;position:relative}
+.hero p{color:rgba(255,255,255,0.85);font-size:16px;max-width:560px;margin:0 auto;position:relative}
+
+/* LAYOUT */
+.container{max-width:900px;margin:0 auto;padding:32px 20px}
+section{scroll-margin-top:70px;margin-bottom:48px}
+
+/* SECTION HEADERS */
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sec-dot.blue{background:var(--accent)}
+.sec-dot.green{background:var(--green)}
+.sec-dot.orange{background:var(--orange)}
+.sec-dot.teal{background:var(--accent3)}
+.sec-dot.pink{background:var(--pink)}
+.sec-header h2{font-size:22px;font-weight:700;color:var(--ink)}
+.sec-sub{font-size:14px;color:var(--ink3);margin-top:-18px;margin-bottom:20px;padding-left:22px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px}
+
+/* CONCEPT BOX */
+.concept{background:var(--card);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:16px;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.concept.green{border-left-color:var(--green)}
+.concept.orange{border-left-color:var(--orange)}
+.concept.teal{border-left-color:var(--accent3)}
+.concept.pink{border-left-color:var(--pink)}
+.concept p{font-size:14px;color:var(--ink2);line-height:1.7}
+
+/* CODE */
+pre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.7;margin:12px 0;font-family:'Courier New',monospace;color:var(--ink)}
+.kw{color:var(--accent);font-weight:600}
+.cm{color:var(--ink3);font-style:italic}
+.fn{color:var(--accent3)}
+.str{color:var(--green)}
+.num{color:var(--orange)}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px}
+.badge.blue{background:rgba(82,54,200,0.1);color:var(--accent)}
+.badge.green{background:rgba(5,150,105,0.1);color:var(--green)}
+.badge.orange{background:rgba(234,88,12,0.1);color:var(--orange)}
+.badge.red{background:rgba(220,38,38,0.1);color:var(--red)}
+.badge.teal{background:rgba(6,182,212,0.1);color:var(--accent3)}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);color:var(--ink2);background:var(--card);transition:all .2s}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* COMPARISON TABLE */
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th{background:var(--accent);color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+.cmp-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--ink2)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr:hover td{background:rgba(82,54,200,0.04)}
+
+/* STEPPER */
+.stepper{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.stepper-nav{display:flex;background:var(--bg);border-bottom:1px solid var(--border)}
+.step-btn{flex:1;padding:10px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--ink3);transition:all .2s;border-bottom:2px solid transparent}
+.step-btn.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--card)}
+.step-content{padding:20px;min-height:200px}
+
+/* FLOWCHART SVGs */
+svg.diagram{width:100%;max-width:700px;display:block;margin:0 auto}
+.fc-box{rx:8;fill:var(--card);stroke:var(--border);stroke-width:1}
+.fc-box-blue{fill:rgba(82,54,200,0.08);stroke:var(--accent);stroke-width:1.5}
+.fc-box-green{fill:rgba(5,150,105,0.08);stroke:var(--green);stroke-width:1.5}
+.fc-box-orange{fill:rgba(234,88,12,0.08);stroke:var(--orange);stroke-width:1.5}
+.fc-box-teal{fill:rgba(6,182,212,0.08);stroke:var(--accent3);stroke-width:1.5}
+.fc-box-gray{fill:rgba(100,100,120,0.08);stroke:var(--ink3);stroke-width:1}
+.fc-decision{fill:rgba(217,119,6,0.1);stroke:var(--yellow);stroke-width:1.5}
+.fc-text{font-size:13px;font-family:"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.fc-text-sm{font-size:11px;font-family:"Segoe UI",system-ui,sans-serif;fill:var(--ink3)}
+.fc-label{font-size:11px;font-family:"Segoe UI",system-ui,sans-serif;fill:var(--accent);font-weight:600}
+.arr-line{stroke:var(--ink3);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+
+/* LOOP DEMOS */
+.loop-demo{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:12px}
+.loop-track{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.loop-cell{width:36px;height:36px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink2);transition:all .3s;background:var(--card)}
+.loop-cell.active{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.15)}
+.loop-cell.done{background:rgba(5,150,105,0.12);border-color:var(--green);color:var(--green)}
+.loop-cell.skip{background:rgba(220,38,38,0.1);border-color:var(--red);color:var(--red);opacity:0.5}
+.run-btn{padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-right:8px}
+.run-btn:hover{opacity:0.9}
+.reset-btn{padding:8px 16px;background:none;color:var(--ink3);border:1px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer}
+.loop-output{font-family:'Courier New',monospace;font-size:12px;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:10px;min-height:40px;color:var(--green);max-height:100px;overflow-y:auto}
+
+/* INFO BLOCKS */
+.info-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.info-block{flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.info-block::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.info-block.green::before{background:var(--green)}
+.info-block.orange::before{background:var(--orange)}
+.info-block.teal::before{background:var(--accent3)}
+.info-block .title{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:0.5px;margin-bottom:6px;text-transform:uppercase}
+.info-block p{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* OUTPUT BOXES */
+.output{background:rgba(5,150,105,0.05);border:1px solid rgba(5,150,105,0.2);border-radius:8px;padding:12px;font-family:'Courier New',monospace;font-size:13px;color:var(--green);margin-top:10px}
+
+/* QUIZ SECTION */
+.quiz-q{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:14px}
+.quiz-opt{display:block;padding:10px 14px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer;font-size:13px;color:var(--ink2);transition:all .2s;background:var(--card)}
+.quiz-opt:hover{border-color:var(--accent);color:var(--accent)}
+.quiz-opt.correct{background:rgba(5,150,105,0.1);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:rgba(220,38,38,0.1);border-color:var(--red);color:var(--red)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{height:4px;width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:rgba(82,54,200,0.06);color:var(--accent);border:1px solid rgba(82,54,200,0.15);border-radius:6px;font-size:12px;font-weight:500;padding:4px 10px}
+</style>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+      <text x="16" y="22" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="16" font-weight="800" fill="white">SN</text>
+    </svg>
+    ScholarNest
+  </a>
+  <nav class="navlinks">
+    <a href="#branching" class="active">Branching</a>
+    <a href="#if-stmt">if</a>
+    <a href="#if-else">if-else</a>
+    <a href="#nested-if">Nested if</a>
+    <a href="#switch">switch</a>
+    <a href="#loops">Loops</a>
+    <a href="#while">while</a>
+    <a href="#for">for</a>
+    <a href="#dowhile">do-while</a>
+    <a href="#nested-loop">Nested</a>
+    <a href="#break-cont">break/continue</a>
+    <a href="#goto">goto</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">COMPUTER PROGRAMMING · C LANGUAGE</div>
+  <h1>Conditional &amp; Iterative Statements</h1>
+  <p>Master branching logic and looping constructs — the building blocks of every C program</p>
+</div>
+
+<div class="container">
+
+<!-- ── BRANCHING ── -->
+<section id="branching">
+  <div class="sec-header"><div class="sec-dot blue"></div><h2>What is Branching?</h2></div>
+  <div class="concept">
+    <p>A C program may require that a <strong>logical test</strong> be carried out at some particular point. Based on the result, one of several possible actions will be taken. This is known as <strong>Branching</strong>.</p>
+  </div>
+  <div class="concept green">
+    <p>There is also a special kind of branching called <strong>Selection</strong>, in which one group of statements is selected from several available groups.</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Decision Making Structure</h3>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:16px">Decision-making structures require the programmer to specify one or more conditions to be evaluated, along with statements to be executed if the condition is true or false.</p>
+
+    <!-- Flowchart: Branching Overview -->
+    <svg class="diagram" viewBox="0 0 680 280">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/>
+        </marker>
+      </defs>
+      <!-- Start -->
+      <rect x="270" y="20" width="140" height="44" rx="22" class="fc-box-gray"/>
+      <text x="340" y="47" text-anchor="middle" class="fc-text" font-weight="600">Program runs</text>
+      <!-- Arrow down -->
+      <line x1="340" y1="64" x2="340" y2="98" class="arr-line" marker-end="url(#arr)"/>
+      <!-- Decision diamond -->
+      <polygon points="340,100 440,140 340,180 240,140" class="fc-decision"/>
+      <text x="340" y="135" text-anchor="middle" class="fc-text">Condition</text>
+      <text x="340" y="152" text-anchor="middle" class="fc-text-sm">True or False?</text>
+      <!-- True branch -->
+      <line x1="440" y1="140" x2="560" y2="140" class="arr-line" marker-end="url(#arr)"/>
+      <text x="490" y="132" class="fc-label">TRUE</text>
+      <rect x="560" y="112" width="110" height="56" rx="8" class="fc-box-green"/>
+      <text x="615" y="144" text-anchor="middle" class="fc-text">Execute A</text>
+      <!-- False branch -->
+      <line x1="240" y1="140" x2="110" y2="140" class="arr-line" marker-end="url(#arr)"/>
+      <text x="162" y="132" class="fc-label">FALSE</text>
+      <rect x="10" y="112" width="100" height="56" rx="8" class="fc-box-orange"/>
+      <text x="60" y="144" text-anchor="middle" class="fc-text">Execute B</text>
+      <!-- Converge arrows -->
+      <line x1="60" y1="168" x2="60" y2="238" class="arr-line"/>
+      <line x1="615" y1="168" x2="615" y2="238" class="arr-line"/>
+      <line x1="60" y1="238" x2="615" y2="238" class="arr-line"/>
+      <line x1="340" y1="238" x2="340" y2="255" class="arr-line" marker-end="url(#arr)"/>
+      <!-- End -->
+      <rect x="275" y="255" width="130" height="20" rx="10" class="fc-box-gray"/>
+      <text x="340" y="270" text-anchor="middle" class="fc-text-sm">Continue program</text>
+    </svg>
+  </div>
+
+  <!-- Types of branching statements -->
+  <div class="grid2" style="margin-top:16px">
+    <div class="info-block"><div class="title">Conditional</div><p><code>if</code>, <code>if-else</code>, nested <code>if</code>, <code>else-if</code> ladder — all test a boolean condition before branching.</p></div>
+    <div class="info-block green"><div class="title">Unconditional</div><p><code>goto</code> — jumps directly to a labeled statement without any condition check.</p></div>
+    <div class="info-block orange"><div class="title">Multi-way</div><p><code>switch-case-default</code> — selects one branch from many by matching an integer expression to case values.</p></div>
+    <div class="info-block teal"><div class="title">Selection</div><p>A special kind of branching where exactly one group of statements is selected from several available groups.</p></div>
+  </div>
+
+  <!-- Types table -->
+  <div class="card" style="margin-top:16px">
+    <h3>C Decision-Making Statements</h3>
+    <table class="cmp-table">
+      <tr><th>Statement</th><th>Description</th></tr>
+      <tr><td><span class="badge blue">if</span></td><td>Boolean expression followed by one or more statements</td></tr>
+      <tr><td><span class="badge blue">if…else</span></td><td>Optional else block executes when the boolean is false</td></tr>
+      <tr><td><span class="badge teal">nested if</span></td><td>One if / else-if inside another if or else block</td></tr>
+      <tr><td><span class="badge orange">switch</span></td><td>Tests a variable for equality against a list of values</td></tr>
+      <tr><td><span class="badge green">nested switch</span></td><td>A switch statement inside another switch</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ── IF STATEMENT ── -->
+<section id="if-stmt">
+  <div class="sec-header"><div class="sec-dot blue"></div><h2>The if Statement</h2></div>
+  <p class="sec-sub">An <code>if</code> statement consists of a Boolean expression followed by one or more statements.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="concept">
+        <p>If the Boolean expression evaluates to <strong>true</strong>, the block of code inside the <code>if</code> is executed. If <strong>false</strong>, execution jumps to the code after the closing brace.</p>
+      </div>
+      <pre><span class="kw">if</span>(boolean_expression)
+{
+   <span class="cm">/* runs if expression is true */</span>
+   statement(s);
+}
+<span class="cm">/* always runs after */</span></pre>
+    </div>
+    <!-- Flowchart -->
+    <svg class="diagram" viewBox="0 0 280 260">
+      <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <!-- Start -->
+      <circle cx="140" cy="24" r="12" fill="var(--accent)" opacity=".7"/>
+      <line x1="140" y1="36" x2="140" y2="68" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Decision -->
+      <polygon points="140,70 210,110 140,150 70,110" class="fc-decision"/>
+      <text x="140" y="107" text-anchor="middle" class="fc-text" font-weight="600">Condition</text>
+      <text x="140" y="122" text-anchor="middle" class="fc-text-sm">true or false?</text>
+      <!-- True -->
+      <line x1="210" y1="110" x2="250" y2="110" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <text x="232" y="104" class="fc-label">T</text>
+      <rect x="250" y="88" width="24" height="44" rx="4" class="fc-box-green"/>
+      <!-- False path down -->
+      <line x1="140" y1="150" x2="140" y2="180" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <text x="155" y="168" class="fc-label">F</text>
+      <!-- True path down -->
+      <line x1="262" y1="132" x2="262" y2="200" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="262" y1="200" x2="140" y2="200" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- End -->
+      <rect x="50" y="182" width="180" height="36" rx="8" class="fc-box-teal"/>
+      <text x="140" y="204" text-anchor="middle" class="fc-text">Continue</text>
+      <!-- End circle -->
+      <line x1="140" y1="218" x2="140" y2="244" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <circle cx="140" cy="250" r="10" fill="none" stroke="var(--ink3)" stroke-width="2"/>
+      <circle cx="140" cy="250" r="5" fill="var(--ink3)"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>Example</h3>
+    <pre><span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> a = <span class="num">10</span>;
+    <span class="kw">if</span>( a &lt; <span class="num">20</span> ) {
+        <span class="fn">printf</span>(<span class="str">"a is less than 20\n"</span>);
+    }
+    <span class="fn">printf</span>(<span class="str">"value of a is: %d\n"</span>, a);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+    <div class="output">a is less than 20<br>value of a is: 10</div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <h3>Important Rule: if and Braces</h3>
+    <div class="grid2">
+      <div>
+        <p style="font-size:13px;color:var(--ink2);margin-bottom:8px">⚠️ Without braces — <code>if</code> controls only the <em>very next</em> statement:</p>
+        <pre><span class="kw">if</span> (age &gt; 18)
+    <span class="fn">printf</span>(<span class="str">"eligible\n"</span>);
+    <span class="fn">printf</span>(<span class="str">"always runs\n"</span>);<span class="cm"> ← outside!</span></pre>
+      </div>
+      <div>
+        <p style="font-size:13px;color:var(--ink2);margin-bottom:8px">✅ With braces — <code>if</code> controls both statements:</p>
+        <pre><span class="kw">if</span> (score &gt;= 90) {
+    <span class="fn">printf</span>(<span class="str">"Excellent!\n"</span>);
+    <span class="fn">printf</span>(<span class="str">"Grade: A\n"</span>);
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IF-ELSE ── -->
+<section id="if-else">
+  <div class="sec-header"><div class="sec-dot teal"></div><h2>The if…else Statement</h2></div>
+  <p class="sec-sub">An <code>if</code> statement can be followed by an optional <code>else</code> statement, which executes when the Boolean expression is false.</p>
+
+  <div class="grid2">
+    <div>
+      <pre><span class="kw">if</span>(boolean_expression) {
+   <span class="cm">/* runs if true */</span>
+   statement(s);
+}
+<span class="kw">else</span> {
+   <span class="cm">/* runs if false */</span>
+   statement(s);
+}</pre>
+      <div class="card" style="margin-top:12px">
+        <h3>Odd or Even Example</h3>
+        <pre><span class="kw">int</span> number;
+<span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;number);
+<span class="kw">if</span> (number % <span class="num">2</span> == <span class="num">0</span>) {
+    <span class="fn">printf</span>(<span class="str">"%d is even\n"</span>, number);
+} <span class="kw">else</span> {
+    <span class="fn">printf</span>(<span class="str">"%d is odd\n"</span>, number);
+}</pre>
+      </div>
+    </div>
+    <!-- Flowchart -->
+    <svg class="diagram" viewBox="0 0 300 300">
+      <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <circle cx="150" cy="20" r="12" fill="var(--accent)" opacity=".7"/>
+      <line x1="150" y1="32" x2="150" y2="62" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <polygon points="150,64 230,104 150,144 70,104" class="fc-decision"/>
+      <text x="150" y="101" text-anchor="middle" class="fc-text" font-weight="600">Condition</text>
+      <text x="150" y="117" text-anchor="middle" class="fc-text-sm">true or false?</text>
+      <!-- True right -->
+      <line x1="230" y1="104" x2="268" y2="104" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <text x="250" y="98" class="fc-label">T</text>
+      <rect x="268" y="82" width="22" height="44" rx="4" class="fc-box-green"/>
+      <text x="279" y="109" text-anchor="middle" class="fc-text-sm">A</text>
+      <!-- False left -->
+      <line x1="70" y1="104" x2="32" y2="104" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <text x="43" y="98" class="fc-label">F</text>
+      <rect x="10" y="82" width="22" height="44" rx="4" class="fc-box-orange"/>
+      <text x="21" y="109" text-anchor="middle" class="fc-text-sm">B</text>
+      <!-- Converge -->
+      <line x1="21" y1="126" x2="21" y2="210" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="279" y1="126" x2="279" y2="210" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="21" y1="210" x2="279" y2="210" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="150" y1="210" x2="150" y2="230" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <rect x="80" y="230" width="140" height="40" rx="8" class="fc-box-teal"/>
+      <text x="150" y="254" text-anchor="middle" class="fc-text">Continue</text>
+    </svg>
+  </div>
+
+  <!-- else-if ladder -->
+  <div class="card" style="margin-top:16px" id="else-if">
+    <h3>The else-if Ladder</h3>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:12px">A cleaner way to test a series of conditions — checked top to bottom, the first true block executes and the rest are skipped.</p>
+    <div class="grid2">
+      <pre><span class="kw">if</span> (condition1) {
+    <span class="cm">// block 1</span>
+} <span class="kw">else if</span> (condition2) {
+    <span class="cm">// block 2</span>
+} <span class="kw">else if</span> (condition3) {
+    <span class="cm">// block 3</span>
+} <span class="kw">else</span> {
+    <span class="cm">// final block</span>
+}</pre>
+      <div>
+        <div class="concept teal" style="margin-bottom:10px">
+          <p>Grade example — program assigns A/B/C/D/F based on score:</p>
+        </div>
+        <pre style="font-size:11.5px"><span class="kw">if</span> (score &gt;= <span class="num">90</span>) <span class="fn">printf</span>(<span class="str">"A"</span>);
+<span class="kw">else if</span> (score &gt;= <span class="num">80</span>) <span class="fn">printf</span>(<span class="str">"B"</span>);
+<span class="kw">else if</span> (score &gt;= <span class="num">70</span>) <span class="fn">printf</span>(<span class="str">"C"</span>);
+<span class="kw">else if</span> (score &gt;= <span class="num">60</span>) <span class="fn">printf</span>(<span class="str">"D"</span>);
+<span class="kw">else</span> <span class="fn">printf</span>(<span class="str">"F"</span>);</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NESTED IF ── -->
+<section id="nested-if">
+  <div class="sec-header"><div class="sec-dot pink"></div><h2>Nested if-else Statements</h2></div>
+  <p class="sec-sub">Nesting means putting one <code>if</code> or <code>if-else</code> statement inside another <code>if</code> or <code>else</code> block.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="concept">
+        <p>Useful for checking multiple conditions in a <strong>hierarchical manner</strong>. The inner if-else is only evaluated if the outer condition is true.</p>
+      </div>
+      <pre><span class="kw">if</span> (condition1) {
+    <span class="cm">// outer true</span>
+    <span class="kw">if</span> (condition2) {
+        <span class="cm">// both true</span>
+    } <span class="kw">else</span> {
+        <span class="cm">// outer T, inner F</span>
+    }
+} <span class="kw">else</span> {
+    <span class="cm">// outer false</span>
+}</pre>
+    </div>
+    <div class="card">
+      <h3>Find Largest of 3 Numbers</h3>
+      <pre style="font-size:11.5px"><span class="kw">int</span> a, b, c;
+<span class="fn">scanf</span>(<span class="str">"%d %d %d"</span>, &a, &b, &c);
+<span class="kw">if</span> (a &gt;= b) {
+    <span class="kw">if</span> (a &gt;= c)
+        <span class="fn">printf</span>(<span class="str">"Largest: %d"</span>, a);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">"Largest: %d"</span>, c);
+} <span class="kw">else</span> {
+    <span class="kw">if</span> (b &gt;= c)
+        <span class="fn">printf</span>(<span class="str">"Largest: %d"</span>, b);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">"Largest: %d"</span>, c);
+}</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <h3>Logical Operators — Combining Conditions</h3>
+    <div class="grid3">
+      <div class="info-block"><div class="title">&amp;&amp; (AND)</div><p>Condition is true only if <strong>both</strong> operands are true.</p></div>
+      <div class="info-block green"><div class="title">|| (OR)</div><p>Condition is true if <strong>at least one</strong> operand is true.</p></div>
+      <div class="info-block orange"><div class="title">! (NOT)</div><p>Reverses the logical state of its operand.</p></div>
+    </div>
+    <pre style="margin-top:12px"><span class="kw">if</span> (marks &gt;= <span class="num">0</span> &amp;&amp; marks &lt;= <span class="num">100</span>) {
+    <span class="kw">if</span> (marks &gt;= <span class="num">75</span> &amp;&amp; marks &lt;= <span class="num">100</span>)
+        <span class="fn">printf</span>(<span class="str">"Distinction!"</span>);
+    <span class="kw">else if</span> (marks &gt;= <span class="num">50</span> &amp;&amp; marks &lt; <span class="num">75</span>)
+        <span class="fn">printf</span>(<span class="str">"Good passing score"</span>);
+    <span class="kw">else</span> <span class="fn">printf</span>(<span class="str">"Passed"</span>);
+} <span class="kw">else</span> <span class="fn">printf</span>(<span class="str">"Invalid marks"</span>);</pre>
+  </div>
+</section>
+
+<!-- ── SWITCH ── -->
+<section id="switch">
+  <div class="sec-header"><div class="sec-dot orange"></div><h2>The switch Statement</h2></div>
+  <p class="sec-sub">A control statement that allows decision making from the number of choices — more correctly called <strong>switch-case-default</strong>.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="concept orange">
+        <p>A <code>switch</code> statement allows a variable to be tested for equality against a list of values. Each value is called a <strong>case</strong>.</p>
+      </div>
+      <pre><span class="kw">switch</span>(expression) {
+    <span class="kw">case</span> constant1:
+        statement(s);
+        <span class="kw">break</span>;
+    <span class="kw">case</span> constant2:
+        statement(s);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        statement(s);
+}</pre>
+    </div>
+    <!-- Switch flowchart -->
+    <svg class="diagram" viewBox="0 0 300 380">
+      <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <circle cx="150" cy="20" r="12" fill="var(--accent)" opacity=".7"/>
+      <line x1="150" y1="32" x2="150" y2="55" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <!-- Expression diamond -->
+      <polygon points="150,57 230,94 150,131 70,94" class="fc-decision"/>
+      <text x="150" y="91" text-anchor="middle" class="fc-text" font-weight="600">expression</text>
+      <text x="150" y="108" text-anchor="middle" class="fc-text-sm">evaluate</text>
+      <!-- Case 1 -->
+      <line x1="150" y1="131" x2="150" y2="155" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="165" y="148" class="fc-label" font-size="10">case 1</text>
+      <rect x="85" y="155" width="130" height="36" rx="6" class="fc-box-blue"/>
+      <text x="150" y="177" text-anchor="middle" class="fc-text">code block 1</text>
+      <!-- Case 2 -->
+      <line x1="150" y1="191" x2="150" y2="215" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="165" y="208" class="fc-label" font-size="10">case 2</text>
+      <rect x="85" y="215" width="130" height="36" rx="6" class="fc-box-green"/>
+      <text x="150" y="237" text-anchor="middle" class="fc-text">code block 2</text>
+      <!-- Default -->
+      <line x1="150" y1="251" x2="150" y2="275" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="165" y="268" class="fc-label" font-size="10">default</text>
+      <rect x="85" y="275" width="130" height="36" rx="6" class="fc-box-orange"/>
+      <text x="150" y="297" text-anchor="middle" class="fc-text">code block N</text>
+      <!-- End -->
+      <line x1="150" y1="311" x2="150" y2="345" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <circle cx="150" cy="355" r="12" fill="none" stroke="var(--ink3)" stroke-width="2"/>
+      <circle cx="150" cy="355" r="6" fill="var(--ink3)"/>
+    </svg>
+  </div>
+
+  <!-- Switch rules -->
+  <div class="card">
+    <h3>Rules for switch Statement</h3>
+    <table class="cmp-table">
+      <tr><th>Rule</th><th>Details</th></tr>
+      <tr><td>Expression type</td><td>Must be integral or enumerated (int, char — NOT float)</td></tr>
+      <tr><td>Any number of cases</td><td>Each case followed by the value to compare and a colon</td></tr>
+      <tr><td>constant-expression</td><td>Must be same data type as the switch variable; must be constant/literal</td></tr>
+      <tr><td>break statement</td><td>Optional — without it, execution falls through to subsequent cases</td></tr>
+      <tr><td>default case</td><td>Optional — executes when no case matches. No break needed here.</td></tr>
+    </table>
+  </div>
+
+  <!-- Fall-through demo with tabs -->
+  <div class="card" style="margin-top:16px">
+    <h3>Fall-through vs break — Interactive Demo</h3>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'sw-fall')">Without break (fall-through)</div>
+      <div class="tab" onclick="switchTab(this,'sw-break')">With break</div>
+      <div class="tab" onclick="switchTab(this,'sw-char')">Using chars</div>
+    </div>
+    <div id="sw-fall" class="tab-panel active">
+      <pre><span class="kw">int</span> i = <span class="num">2</span>;
+<span class="kw">switch</span>(i) {
+    <span class="kw">case</span> 1: <span class="fn">printf</span>(<span class="str">"case 1\n"</span>);
+    <span class="kw">case</span> 2: <span class="fn">printf</span>(<span class="str">"case 2\n"</span>);
+    <span class="kw">case</span> 3: <span class="fn">printf</span>(<span class="str">"case 3\n"</span>);
+    <span class="kw">default</span>: <span class="fn">printf</span>(<span class="str">"default\n"</span>);
+}</pre>
+      <div class="output">I am in case 2<br>I am in case 3<br>I am in default</div>
+      <p style="font-size:12px;color:var(--ink3);margin-top:8px">Without <code>break</code>, execution continues through all subsequent cases (fall-through behavior).</p>
+    </div>
+    <div id="sw-break" class="tab-panel">
+      <pre><span class="kw">int</span> i = <span class="num">2</span>;
+<span class="kw">switch</span>(i) {
+    <span class="kw">case</span> 1: <span class="fn">printf</span>(<span class="str">"case 1\n"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> 2: <span class="fn">printf</span>(<span class="str">"case 2\n"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> 3: <span class="fn">printf</span>(<span class="str">"case 3\n"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="fn">printf</span>(<span class="str">"default\n"</span>);
+}</pre>
+      <div class="output">I am in case 2</div>
+      <p style="font-size:12px;color:var(--ink3);margin-top:8px">With <code>break</code>, only the matching case executes, then control jumps out of the switch.</p>
+    </div>
+    <div id="sw-char" class="tab-panel">
+      <pre><span class="kw">char</span> c = <span class="str">'x'</span>;
+<span class="kw">switch</span>(c) {
+    <span class="kw">case</span> <span class="str">'v'</span>: <span class="fn">printf</span>(<span class="str">"case v\n"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="str">'a'</span>: <span class="fn">printf</span>(<span class="str">"case a\n"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="str">'x'</span>: <span class="fn">printf</span>(<span class="str">"case x\n"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="fn">printf</span>(<span class="str">"default\n"</span>);
+}</pre>
+      <div class="output">I am in case x</div>
+    </div>
+  </div>
+
+  <!-- Switch vs if comparison -->
+  <div class="card" style="margin-top:16px">
+    <h3>switch vs if-else — Comparison</h3>
+    <table class="cmp-table">
+      <tr><th>switch</th><th>if-else</th></tr>
+      <tr><td>Tests for equality only</td><td>Can test inequality too (&lt;, &gt;, &lt;=, &gt;=)</td></tr>
+      <tr><td>One value matched against all cases</td><td>Multiple expressions can be tested</td></tr>
+      <tr><td>Not effective for range checking</td><td>Better option to check ranges</td></tr>
+      <tr><td>Cannot handle floating-point values</td><td>Can handle float values</td></tr>
+      <tr><td>Case labels must be constants/integers</td><td>Can use variables in conditions</td></tr>
+      <tr><td>Better for many constant comparisons</td><td>Not suitable for many constants</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ── LOOPS ── -->
+<section id="loops">
+  <div class="sec-header"><div class="sec-dot green"></div><h2>Looping (Iterative Statements)</h2></div>
+  <p class="sec-sub">A program may require that a group of instructions be executed repeatedly, until the logical condition becomes true.</p>
+
+  <div class="concept green">
+    <p>This is known as <strong>Looping</strong>. Sometimes the required number of repetitions is known in advance; sometimes the computation continues indefinitely until the logical condition becomes true.</p>
+  </div>
+
+  <div class="grid3" style="margin-top:16px">
+    <div class="info-block"><div class="title">while loop</div><p>Repeats while a condition is true. Tests condition <strong>before</strong> executing the body.</p></div>
+    <div class="info-block green"><div class="title">for loop</div><p>Executes statements multiple times. Manages init, condition, and increment in one line.</p></div>
+    <div class="info-block orange"><div class="title">do…while loop</div><p>Similar to while, but tests condition <strong>at the end</strong>. Always runs at least once.</p></div>
+  </div>
+
+  <!-- Loop structure flowchart -->
+  <div class="card" style="margin-top:16px">
+    <h3>General Loop Structure</h3>
+    <svg class="diagram" viewBox="0 0 500 260">
+      <defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <circle cx="250" cy="20" r="12" fill="var(--accent)" opacity=".7"/>
+      <line x1="250" y1="32" x2="250" y2="54" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <!-- Initialise -->
+      <rect x="180" y="54" width="140" height="36" rx="6" class="fc-box-blue"/>
+      <text x="250" y="76" text-anchor="middle" class="fc-text">Initialise</text>
+      <line x1="250" y1="90" x2="250" y2="112" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <!-- Condition diamond -->
+      <polygon points="250,114 340,144 250,174 160,144" class="fc-decision"/>
+      <text x="250" y="141" text-anchor="middle" class="fc-text" font-weight="600">Condition</text>
+      <text x="250" y="157" text-anchor="middle" class="fc-text-sm">test</text>
+      <!-- Body -->
+      <line x1="250" y1="174" x2="250" y2="196" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="265" y="190" class="fc-label" font-size="10">TRUE</text>
+      <rect x="180" y="196" width="140" height="36" rx="6" class="fc-box-green"/>
+      <text x="250" y="218" text-anchor="middle" class="fc-text">Body of loop</text>
+      <!-- Increment -->
+      <line x1="250" y1="232" x2="250" y2="250" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <rect x="180" y="245" width="140" height="8" rx="4" fill="var(--accent)" opacity=".3"/>
+      <!-- Loop back arrow -->
+      <line x1="320" y1="250" x2="420" y2="250" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="420" y1="250" x2="420" y2="144" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="420" y1="144" x2="342" y2="144" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="430" y="200" class="fc-text-sm">loop back</text>
+      <!-- FALSE exit -->
+      <line x1="160" y1="144" x2="80" y2="144" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <text x="105" y="138" class="fc-label" font-size="10">FALSE</text>
+      <rect x="15" y="124" width="65" height="36" rx="8" class="fc-box-gray"/>
+      <text x="47" y="146" text-anchor="middle" class="fc-text-sm">STOP</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ── WHILE ── -->
+<section id="while">
+  <div class="sec-header"><div class="sec-dot green"></div><h2>The while Loop</h2></div>
+  <p class="sec-sub">Repeatedly executes a target statement as long as a given condition is true. Tests condition <strong>before</strong> each iteration.</p>
+
+  <div class="grid2">
+    <div>
+      <pre><span class="kw">while</span>(condition) {
+    statement(s);
+}</pre>
+      <div class="concept green" style="margin-top:12px">
+        <p>The condition may use relational or logical operators: <code>while(i &lt;= 10)</code>, <code>while(i &gt;= 10 &amp;&amp; j &lt;= 15)</code>, <code>while(j &gt; 10 &amp;&amp; (b &lt; 15 || c &lt; 20))</code></p>
+      </div>
+    </div>
+    <!-- While flowchart -->
+    <svg class="diagram" viewBox="0 0 260 300">
+      <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <circle cx="130" cy="20" r="12" fill="var(--green)" opacity=".8"/>
+      <line x1="130" y1="32" x2="130" y2="56" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <!-- Condition -->
+      <polygon points="130,58 200,90 130,122 60,90" class="fc-decision"/>
+      <text x="130" y="87" text-anchor="middle" class="fc-text" font-weight="600">condition</text>
+      <text x="130" y="103" text-anchor="middle" class="fc-text-sm">while(...)</text>
+      <!-- TRUE body -->
+      <line x1="130" y1="122" x2="130" y2="148" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <text x="145" y="140" class="fc-label" font-size="10">T</text>
+      <rect x="70" y="148" width="120" height="44" rx="6" class="fc-box-green"/>
+      <text x="130" y="174" text-anchor="middle" class="fc-text">code block</text>
+      <!-- Loop back -->
+      <line x1="130" y1="192" x2="130" y2="215" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="130" y1="215" x2="220" y2="215" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="220" y1="215" x2="220" y2="90" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="220" y1="90" x2="202" y2="90" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <!-- FALSE exit -->
+      <line x1="60" y1="90" x2="20" y2="90" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <text x="33" y="84" class="fc-label" font-size="10">F</text>
+      <line x1="12" y1="90" x2="12" y2="270" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="12" y1="270" x2="130" y2="270" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <circle cx="130" cy="280" r="10" fill="none" stroke="var(--ink3)" stroke-width="2"/>
+      <circle cx="130" cy="280" r="5" fill="var(--ink3)"/>
+    </svg>
+  </div>
+
+  <!-- Interactive while demo -->
+  <div class="card">
+    <h3>Interactive while Loop — Visualizer</h3>
+    <div class="loop-demo">
+      <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">Simulating: <code>while(a &lt; 20) { printf(a); a++; }</code> starting at a=10</div>
+      <div class="loop-track" id="while-track"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="run-btn" onclick="runWhile()">▶ Run</button>
+        <button class="reset-btn" onclick="resetWhile()">↺ Reset</button>
+      </div>
+      <div class="loop-output" id="while-output">Press Run to start...</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <h3>Factorial using while loop</h3>
+    <pre><span class="kw">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> i=<span class="num">1</span>, n, f=<span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">"\n enter value of n="</span>);
+    <span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;n);
+    <span class="kw">while</span>(i &lt;= n) {
+        f = f * i;
+        i++;
+    }
+    <span class="fn">printf</span>(<span class="str">"Factorial of %d = %d"</span>, n, f);
+}</pre>
+    <div class="output">enter value of n= 5<br>Factorial of 5 = 120</div>
+  </div>
+</section>
+
+<!-- ── FOR LOOP ── -->
+<section id="for">
+  <div class="sec-header"><div class="sec-dot teal"></div><h2>The for Loop</h2></div>
+  <p class="sec-sub">A repetition control structure that allows you to efficiently write a loop that needs to execute a specific number of times.</p>
+
+  <div class="grid2">
+    <div>
+      <pre><span class="kw">for</span>( init; condition; increment ) {
+    statement(s);
+}</pre>
+      <div class="info-row" style="margin-top:12px">
+        <div class="info-block" style="flex:1;min-width:auto">
+          <div class="title">1. Init</div>
+          <p>Executed first, only once. Declare and initialize loop variables.</p>
+        </div>
+        <div class="info-block green" style="flex:1;min-width:auto">
+          <div class="title">2. Condition</div>
+          <p>Evaluated before each iteration. If true, loop body runs. If false, loop ends.</p>
+        </div>
+        <div class="info-block orange" style="flex:1;min-width:auto">
+          <div class="title">3. Increment</div>
+          <p>Runs after each iteration. Update loop control variables.</p>
+        </div>
+      </div>
+    </div>
+    <!-- for loop flowchart -->
+    <svg class="diagram" viewBox="0 0 260 340">
+      <defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <circle cx="130" cy="18" r="12" fill="var(--accent3)" opacity=".8"/>
+      <line x1="130" y1="30" x2="130" y2="52" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <!-- Init -->
+      <rect x="80" y="52" width="100" height="36" rx="6" class="fc-box-teal"/>
+      <text x="130" y="74" text-anchor="middle" class="fc-text">Init</text>
+      <line x1="130" y1="88" x2="130" y2="112" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <!-- Condition -->
+      <polygon points="130,114 200,144 130,174 60,144" class="fc-decision"/>
+      <text x="130" y="141" text-anchor="middle" class="fc-text" font-weight="600">condition</text>
+      <text x="130" y="157" text-anchor="middle" class="fc-text-sm">for loop</text>
+      <!-- Body -->
+      <line x1="130" y1="174" x2="130" y2="198" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <text x="145" y="192" class="fc-label" font-size="10">T</text>
+      <rect x="70" y="198" width="120" height="38" rx="6" class="fc-box-green"/>
+      <text x="130" y="221" text-anchor="middle" class="fc-text">code block</text>
+      <!-- Increment -->
+      <line x1="130" y1="236" x2="130" y2="260" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <rect x="70" y="260" width="120" height="36" rx="6" class="fc-box-blue"/>
+      <text x="130" y="282" text-anchor="middle" class="fc-text">Increment</text>
+      <!-- Loop back -->
+      <line x1="130" y1="296" x2="130" y2="310" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="130" y1="310" x2="220" y2="310" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="220" y1="310" x2="220" y2="144" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="220" y1="144" x2="202" y2="144" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <!-- FALSE exit -->
+      <line x1="60" y1="144" x2="22" y2="144" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <text x="32" y="138" class="fc-label" font-size="10">F</text>
+      <line x1="14" y1="144" x2="14" y2="326" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="14" y1="326" x2="130" y2="326" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <circle cx="130" cy="334" r="8" fill="none" stroke="var(--ink3)" stroke-width="2"/>
+      <circle cx="130" cy="334" r="4" fill="var(--ink3)"/>
+    </svg>
+  </div>
+
+  <!-- Interactive for loop demo -->
+  <div class="card">
+    <h3>Interactive for Loop — Visualizer</h3>
+    <div class="loop-demo">
+      <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">Simulating: <code>for(a = 10; a &lt; 20; a++) { printf(a); }</code></div>
+      <div class="loop-track" id="for-track"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="run-btn" onclick="runFor()">▶ Run</button>
+        <button class="reset-btn" onclick="resetFor()">↺ Reset</button>
+      </div>
+      <div class="loop-output" id="for-output">Press Run to start...</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <h3>Factorial using for loop</h3>
+    <pre><span class="kw">int</span> i, n=<span class="num">5</span>, f=<span class="num">1</span>;
+<span class="kw">for</span>(i=<span class="num">1</span>; i&lt;=n; i++) {
+    f = f * i;
+}
+<span class="fn">printf</span>(<span class="str">"Factorial is=%d"</span>, f);</pre>
+    <div class="output">Factorial is=120</div>
+  </div>
+</section>
+
+<!-- ── DO-WHILE ── -->
+<section id="dowhile">
+  <div class="sec-header"><div class="sec-dot orange"></div><h2>The do…while Loop</h2></div>
+  <p class="sec-sub">Unlike <code>for</code> and <code>while</code>, the <code>do…while</code> loop checks its condition <strong>at the bottom</strong> — guaranteed to run at least once.</p>
+
+  <div class="grid2">
+    <div>
+      <pre><span class="kw">do</span> {
+    statement(s);
+} <span class="kw">while</span>( condition );</pre>
+      <div class="concept orange" style="margin-top:12px">
+        <p>The conditional expression appears at the <strong>end</strong> of the loop, so statements in the loop execute once <em>before</em> the condition is tested.</p>
+      </div>
+    </div>
+    <!-- Do-while vs while comparison -->
+    <svg class="diagram" viewBox="0 0 320 280">
+      <defs><marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+      <!-- WHILE side -->
+      <text x="80" y="14" text-anchor="middle" class="fc-text" font-weight="600" font-size="12">while</text>
+      <polygon points="80,20 130,46 80,72 30,46" class="fc-decision"/>
+      <text x="80" y="43" text-anchor="middle" class="fc-text-sm">cond?</text>
+      <line x1="80" y1="72" x2="80" y2="96" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <text x="93" y="88" class="fc-label" font-size="10">T</text>
+      <rect x="46" y="96" width="68" height="36" rx="6" class="fc-box-green"/>
+      <text x="80" y="118" text-anchor="middle" class="fc-text-sm">Body</text>
+      <line x1="80" y1="132" x2="80" y2="156" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="80" y1="156" x2="140" y2="156" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="140" y1="156" x2="140" y2="46" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="140" y1="46" x2="132" y2="46" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <line x1="30" y1="46" x2="10" y2="46" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <text x="14" y="40" class="fc-label" font-size="10">F</text>
+      <text x="10" y="60" class="fc-text-sm">exit</text>
+
+      <!-- DO-WHILE side -->
+      <text x="245" y="14" text-anchor="middle" class="fc-text" font-weight="600" font-size="12">do…while</text>
+      <rect x="210" y="20" width="70" height="36" rx="6" class="fc-box-orange"/>
+      <text x="245" y="42" text-anchor="middle" class="fc-text-sm">Body (1st)</text>
+      <line x1="245" y1="56" x2="245" y2="76" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <polygon points="245,78 300,106 245,134 190,106" class="fc-decision"/>
+      <text x="245" y="103" text-anchor="middle" class="fc-text-sm">cond?</text>
+      <line x1="245" y1="134" x2="245" y2="158" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <text x="258" y="150" class="fc-label" font-size="10">T</text>
+      <rect x="210" y="158" width="70" height="36" rx="6" class="fc-box-green"/>
+      <text x="245" y="180" text-anchor="middle" class="fc-text-sm">Body</text>
+      <line x1="245" y1="194" x2="245" y2="214" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="245" y1="214" x2="312" y2="214" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="312" y1="214" x2="312" y2="106" stroke="var(--ink3)" stroke-width="1.5"/>
+      <line x1="312" y1="106" x2="302" y2="106" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <line x1="190" y1="106" x2="170" y2="106" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr8)"/>
+      <text x="167" y="100" class="fc-label" font-size="10">F</text>
+      <text x="160" y="118" class="fc-text-sm">exit</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>Factorial using do-while</h3>
+    <div class="grid2">
+      <pre><span class="kw">int</span> i=<span class="num">1</span>, n=<span class="num">5</span>, f=<span class="num">1</span>;
+<span class="kw">do</span> {
+    f = f * i;
+    i++;
+} <span class="kw">while</span>(i &lt;= n);
+<span class="fn">printf</span>(<span class="str">"Factorial=%d"</span>, f);</pre>
+      <div>
+        <div class="output" style="margin-top:8px">Factorial=120</div>
+        <div class="concept orange" style="margin-top:12px;font-size:13px">
+          <p>Key difference from <code>while</code>: The body runs at least once even if the condition is initially false.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NESTED LOOPS ── -->
+<section id="nested-loop">
+  <div class="sec-header"><div class="sec-dot pink"></div><h2>Nested Loops</h2></div>
+  <p class="sec-sub">C allows you to use one loop inside another loop — you can put any type of loop inside any other type.</p>
+
+  <div class="card">
+    <h3>Interactive Nested Loop Pattern Visualizer</h3>
+    <div class="loop-demo">
+      <div style="font-size:13px;color:var(--ink2);margin-bottom:10px">
+        Pattern: nested while/for loop printing a triangle of numbers or stars
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+        <select id="pattern-sel" style="padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-size:13px" onchange="generatePattern()">
+          <option>Star triangle</option>
+          <option>Number triangle</option>
+          <option>Inverted stars</option>
+          <option>Number sequence</option>
+        </select>
+        <button class="run-btn" onclick="generatePattern()">▶ Generate</button>
+      </div>
+      <div id="pattern-out" style="font-family:'Courier New',monospace;font-size:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;color:var(--ink2);line-height:2;letter-spacing:2px;min-height:80px"></div>
+      <div id="pattern-code" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>Nested for loop syntax</h3>
+      <pre><span class="kw">for</span>(init; condition; increment) {
+    <span class="kw">for</span>(init; condition; increment) {
+        statement(s);
+    }
+    statement(s);
+}</pre>
+    </div>
+    <div class="card">
+      <h3>Nested while loop syntax</h3>
+      <pre><span class="kw">while</span>(condition) {
+    <span class="kw">while</span>(condition) {
+        statement(s);
+    }
+    statement(s);
+}</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <h3>Example: Print star triangle using nested do-while</h3>
+    <div class="grid2">
+      <pre style="font-size:12px"><span class="kw">int</span> i=<span class="num">1</span>, j;
+<span class="kw">do</span> {
+    j=<span class="num">1</span>;
+    <span class="kw">do</span> {
+        <span class="fn">printf</span>(<span class="str">"*"</span>);
+        j++;
+    } <span class="kw">while</span>(j &lt;= i);
+    i++;
+    <span class="fn">printf</span>(<span class="str">"\n"</span>);
+} <span class="kw">while</span>(i &lt;= 5);</pre>
+      <div class="output">*<br>**<br>***<br>****<br>*****</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BREAK & CONTINUE ── -->
+<section id="break-cont">
+  <div class="sec-header"><div class="sec-dot orange"></div><h2>Loop Control Statements</h2></div>
+  <p class="sec-sub">Loop control statements change execution from its normal sequence. C supports break, continue, and goto.</p>
+
+  <div class="grid3" style="margin-bottom:20px">
+    <div class="info-block"><div class="title">break</div><p>Terminates the loop or switch and transfers execution to the next statement after the loop.</p></div>
+    <div class="info-block green"><div class="title">continue</div><p>Causes the loop to skip the remainder of its body and immediately retest the condition.</p></div>
+    <div class="info-block orange"><div class="title">goto</div><p>Transfers control to a labeled statement anywhere in the function.</p></div>
+  </div>
+
+  <!-- BREAK -->
+  <div class="card">
+    <h3>break Statement</h3>
+    <div class="grid2">
+      <div>
+        <div class="concept orange">
+          <p>When a <code>break</code> is encountered inside a loop, the loop is immediately terminated and program control resumes at the next statement following the loop.</p>
+        </div>
+        <svg class="diagram" viewBox="0 0 240 240" style="margin-top:10px">
+          <defs><marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+          <!-- Loop body box -->
+          <rect x="60" y="20" width="120" height="60" rx="8" class="fc-box-green"/>
+          <text x="120" y="48" text-anchor="middle" class="fc-text">code block</text>
+          <text x="120" y="66" text-anchor="middle" class="fc-text-sm">(loop body)</text>
+          <!-- Break diamond -->
+          <line x1="120" y1="80" x2="120" y2="104" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr9)"/>
+          <polygon points="120,106 175,130 120,154 65,130" class="fc-decision"/>
+          <text x="120" y="127" text-anchor="middle" class="fc-text-sm" font-weight="600">break</text>
+          <text x="120" y="143" text-anchor="middle" class="fc-text-sm">condition?</text>
+          <!-- Break exits -->
+          <line x1="175" y1="130" x2="220" y2="130" stroke="var(--red)" stroke-width="2" marker-end="url(#arr9)"/>
+          <text x="194" y="122" style="fill:var(--red);font-size:10px;font-family:system-ui">YES</text>
+          <text x="190" y="142" style="fill:var(--red);font-size:10px;font-family:system-ui">exit!</text>
+          <!-- Continue condition loop back -->
+          <line x1="120" y1="154" x2="120" y2="178" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr9)"/>
+          <text x="136" y="172" class="fc-label" font-size="10">NO</text>
+          <rect x="60" y="178" width="120" height="36" rx="6" class="fc-box-teal"/>
+          <text x="120" y="200" text-anchor="middle" class="fc-text-sm">loop again</text>
+          <line x1="60" y1="196" x2="20" y2="196" stroke="var(--ink3)" stroke-width="1.5"/>
+          <line x1="20" y1="196" x2="20" y2="50" stroke="var(--ink3)" stroke-width="1.5"/>
+          <line x1="20" y1="50" x2="58" y2="50" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr9)"/>
+        </svg>
+      </div>
+      <div>
+        <pre><span class="cm">/* stop when a &gt; 15 */</span>
+<span class="kw">while</span>(a &lt; <span class="num">20</span>) {
+    <span class="fn">printf</span>(<span class="str">"a: %d\n"</span>, a);
+    a++;
+    <span class="kw">if</span>(a &gt; <span class="num">15</span>) {
+        <span class="kw">break</span>;
+    }
+}</pre>
+        <div class="output">a: 10<br>a: 11<br>a: 12<br>a: 13<br>a: 14<br>a: 15</div>
+        <div class="concept" style="margin-top:12px">
+          <p>Common use: Input loop that stops when user enters 0.<br><code>while(1) { scanf("%d",&amp;a); if(a==0) break; }</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTINUE -->
+  <div class="card" style="margin-top:16px">
+    <h3>continue Statement</h3>
+    <div class="grid2">
+      <div>
+        <div class="concept green">
+          <p>Unlike <code>break</code>, <code>continue</code> does NOT terminate the loop — it only interrupts the current iteration. Remaining statements in the body are skipped, and the next iteration begins.</p>
+        </div>
+        <svg class="diagram" viewBox="0 0 240 240" style="margin-top:10px">
+          <defs><marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="context-stroke"/></marker></defs>
+          <rect x="60" y="20" width="120" height="44" rx="8" class="fc-box-green"/>
+          <text x="120" y="46" text-anchor="middle" class="fc-text">code block</text>
+          <line x1="120" y1="64" x2="120" y2="88" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr10)"/>
+          <polygon points="120,90 175,114 120,138 65,114" class="fc-decision"/>
+          <text x="120" y="111" text-anchor="middle" class="fc-text-sm" font-weight="600">continue</text>
+          <text x="120" y="127" text-anchor="middle" class="fc-text-sm">condition?</text>
+          <!-- Continue goes BACK to top -->
+          <line x1="175" y1="114" x2="220" y2="114" stroke="var(--green)" stroke-width="2"/>
+          <line x1="220" y1="114" x2="220" y2="42" stroke="var(--green)" stroke-width="2"/>
+          <line x1="220" y1="42" x2="182" y2="42" stroke="var(--green)" stroke-width="2" marker-end="url(#arr10)"/>
+          <text x="190" y="106" style="fill:var(--green);font-size:10px;font-family:system-ui">YES</text>
+          <text x="184" y="68" style="fill:var(--green);font-size:10px;font-family:system-ui">↑ next iter</text>
+          <!-- Continue false - next statement -->
+          <line x1="120" y1="138" x2="120" y2="162" stroke="var(--ink3)" stroke-width="1.5" marker-end="url(#arr10)"/>
+          <text x="136" y="156" class="fc-label" font-size="10">NO</text>
+          <rect x="60" y="162" width="120" height="44" rx="8" class="fc-box-blue"/>
+          <text x="120" y="188" text-anchor="middle" class="fc-text-sm">rest of body</text>
+        </svg>
+      </div>
+      <div>
+        <pre><span class="cm">/* skip even numbers, sum odds */</span>
+<span class="kw">int</span> a, sum=<span class="num">0</span>;
+<span class="kw">for</span>(a=<span class="num">0</span>; a&lt;<span class="num">10</span>; a++) {
+    <span class="kw">if</span>(a % <span class="num">2</span> == <span class="num">0</span>)
+        <span class="kw">continue</span>;
+    sum = sum + a;
+}
+<span class="fn">printf</span>(<span class="str">"sum=%d"</span>, sum);</pre>
+        <div class="output">sum=25</div>
+        <pre style="margin-top:12px"><span class="cm">/* skip 15, print rest */</span>
+<span class="kw">do</span> {
+    <span class="kw">if</span>(a == <span class="num">15</span>) {
+        a = a + <span class="num">1</span>;
+        <span class="kw">continue</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">"a: %d\n"</span>, a);
+    a++;
+} <span class="kw">while</span>(a &lt; <span class="num">20</span>);</pre>
+        <div class="output">a: 10 … a: 14, a: 16 … a: 19</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Break vs Continue comparison -->
+  <div class="card" style="margin-top:0">
+    <h3>break vs continue — Quick Comparison</h3>
+    <table class="cmp-table">
+      <tr><th>Aspect</th><th>break</th><th>continue</th></tr>
+      <tr><td>Effect on loop</td><td>Terminates the loop entirely</td><td>Skips current iteration only</td></tr>
+      <tr><td>Loop continues?</td><td>No — exits immediately</td><td>Yes — next iteration starts</td></tr>
+      <tr><td>Common use</td><td>Exit on condition, switch cases</td><td>Skip certain values</td></tr>
+      <tr><td>Works in</td><td>for, while, do-while, switch</td><td>for, while, do-while</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ── GOTO ── -->
+<section id="goto">
+  <div class="sec-header"><div class="sec-dot pink"></div><h2>The goto Statement</h2></div>
+  <p class="sec-sub">Provides an unconditional jump from the <code>goto</code> to a labeled statement in the same function.</p>
+
+  <div class="grid2">
+    <div>
+      <div class="concept" style="border-left-color:var(--red)">
+        <p>⚠️ Use of <code>goto</code> is <strong>highly discouraged</strong> in any programming language because it makes it difficult to trace the control flow. Any program that uses <code>goto</code> can be rewritten to avoid it.</p>
+      </div>
+      <pre><span class="kw">goto</span> label;
+..
+.
+label: statement;</pre>
+      <p style="font-size:13px;color:var(--ink3);margin-top:8px">Here <strong>label</strong> can be any plain text except a C keyword. It can be set anywhere in the C program above or below the goto statement.</p>
+    </div>
+    <div class="card">
+      <h3>Example</h3>
+      <pre style="font-size:12px"><span class="kw">int</span> goals;
+<span class="fn">printf</span>(<span class="str">"Enter goals scored:"</span>);
+<span class="fn">scanf</span>(<span class="str">"%d"</span>, &goals);
+<span class="kw">if</span>(goals &lt;= <span class="num">5</span>)
+    <span class="kw">goto</span> sos;
+<span class="kw">else</span> {
+    <span class="fn">printf</span>(<span class="str">"Soccer players learnt C\n"</span>);
+    <span class="fn">printf</span>(<span class="str">"Goodbye to soccer\n"</span>);
+    <span class="fn">exit</span>();
+}
+sos:
+    <span class="fn">printf</span>(<span class="str">"To err is human!\n"</span>);</pre>
+      <div class="output">Enter goals scored: 3<br>To err is human!<br><br>Enter goals scored: 7<br>Soccer players learnt C<br>Goodbye to soccer</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK REFERENCE -->
+<section>
+  <div class="sec-header"><div class="sec-dot blue"></div><h2>Quick Reference Summary</h2></div>
+  <div class="grid3">
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">🌿</div>
+      <div style="font-weight:700;color:var(--accent);margin-bottom:8px">Conditional</div>
+      <div class="tag-row" style="justify-content:center">
+        <span class="chip">if</span><span class="chip">if-else</span><span class="chip">else-if</span><span class="chip">nested if</span><span class="chip">switch</span>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">🔁</div>
+      <div style="font-weight:700;color:var(--green);margin-bottom:8px">Iterative</div>
+      <div class="tag-row" style="justify-content:center">
+        <span class="chip" style="background:rgba(5,150,105,0.08);color:var(--green);border-color:rgba(5,150,105,0.15)">while</span>
+        <span class="chip" style="background:rgba(5,150,105,0.08);color:var(--green);border-color:rgba(5,150,105,0.15)">for</span>
+        <span class="chip" style="background:rgba(5,150,105,0.08);color:var(--green);border-color:rgba(5,150,105,0.15)">do-while</span>
+        <span class="chip" style="background:rgba(5,150,105,0.08);color:var(--green);border-color:rgba(5,150,105,0.15)">nested</span>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:28px;margin-bottom:8px">⚡</div>
+      <div style="font-weight:700;color:var(--orange);margin-bottom:8px">Control</div>
+      <div class="tag-row" style="justify-content:center">
+        <span class="chip" style="background:rgba(234,88,12,0.08);color:var(--orange);border-color:rgba(234,88,12,0.15)">break</span>
+        <span class="chip" style="background:rgba(234,88,12,0.08);color:var(--orange);border-color:rgba(234,88,12,0.15)">continue</span>
+        <span class="chip" style="background:rgba(234,88,12,0.08);color:var(--orange);border-color:rgba(234,88,12,0.15)">goto</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:24px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px">
+    <div style="font-size:28px;font-weight:800;color:var(--accent);margin-bottom:4px">ScholarNest</div>
+    <div style="font-size:13px;color:var(--ink3)">Computer Programming · Conditional &amp; Iterative Statements · C Language</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+function switchTab(el, panelId) {
+  el.closest('.card').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.closest('.card').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// NAV highlight
+document.querySelectorAll('.navlinks a').forEach(a => {
+  a.addEventListener('click', function() {
+    document.querySelectorAll('.navlinks a').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// While loop visualizer
+function buildTrack(id, vals) {
+  const t = document.getElementById(id);
+  t.innerHTML = '';
+  vals.forEach((v, i) => {
+    const d = document.createElement('div');
+    d.className = 'loop-cell';
+    d.textContent = v;
+    d.id = id + '-cell-' + i;
+    t.appendChild(d);
+  });
+}
+
+const whileVals = [10,11,12,13,14,15,16,17,18,19];
+buildTrack('while-track', whileVals);
+
+function runWhile() {
+  resetWhile();
+  let i = 0;
+  const out = document.getElementById('while-output');
+  out.innerHTML = '';
+  const interval = setInterval(() => {
+    if(i > 0) {
+      const prev = document.getElementById('while-track-cell-' + (i-1));
+      if(prev) prev.className = 'loop-cell done';
+    }
+    if(i >= whileVals.length) {
+      clearInterval(interval);
+      out.innerHTML += '<br>✓ Loop ended (a = 20, condition a&lt;20 is false)';
+      return;
+    }
+    const cell = document.getElementById('while-track-cell-' + i);
+    if(cell) cell.className = 'loop-cell active';
+    out.innerHTML += (i > 0 ? ', ' : '') + 'a: ' + whileVals[i];
+    i++;
+  }, 300);
+}
+
+function resetWhile() {
+  whileVals.forEach((v,i) => {
+    const c = document.getElementById('while-track-cell-' + i);
+    if(c) { c.className = 'loop-cell'; c.textContent = v; }
+  });
+  document.getElementById('while-output').textContent = 'Press Run to start...';
+}
+
+// For loop visualizer
+const forVals = [10,11,12,13,14,15,16,17,18,19];
+buildTrack('for-track', forVals);
+
+function runFor() {
+  resetFor();
+  let i = 0;
+  const out = document.getElementById('for-output');
+  out.innerHTML = '';
+  const interval = setInterval(() => {
+    if(i > 0) {
+      const prev = document.getElementById('for-track-cell-' + (i-1));
+      if(prev) prev.className = 'loop-cell done';
+    }
+    if(i >= forVals.length) {
+      clearInterval(interval);
+      out.innerHTML += '<br>✓ Loop complete (a = 20)';
+      return;
+    }
+    const cell = document.getElementById('for-track-cell-' + i);
+    if(cell) cell.className = 'loop-cell active';
+    out.innerHTML += (i > 0 ? ', ' : '') + forVals[i];
+    i++;
+  }, 280);
+}
+
+function resetFor() {
+  forVals.forEach((v,i) => {
+    const c = document.getElementById('for-track-cell-' + i);
+    if(c) { c.className = 'loop-cell'; c.textContent = v; }
+  });
+  document.getElementById('for-output').textContent = 'Press Run to start...';
+}
+
+// Pattern generator
+function generatePattern() {
+  const sel = document.getElementById('pattern-sel').value;
+  const out = document.getElementById('pattern-out');
+  const codeDiv = document.getElementById('pattern-code');
+  let html = '', code = '';
+  if(sel === 'Star triangle') {
+    for(let i=1;i<=5;i++){html += '* '.repeat(i).trim() + '<br>'}
+    code = '<pre><span class="kw">for</span>(i=1;i<=5;i++){<br>    <span class="kw">for</span>(j=1;j<=i;j++) <span class="fn">printf</span>(<span class="str">"* "</span>);<br>    <span class="fn">printf</span>(<span class="str">"\\n"</span>);<br>}</pre>';
+  } else if(sel === 'Number triangle') {
+    for(let i=1;i<=5;i++){let row='';for(let j=1;j<=i;j++)row+=j+' ';html+=row.trim()+'<br>'}
+    code = '<pre><span class="kw">for</span>(i=1;i<=5;i++){<br>    <span class="kw">for</span>(j=1;j<=i;j++) <span class="fn">printf</span>(<span class="str">"%d "</span>,j);<br>    <span class="fn">printf</span>(<span class="str">"\\n"</span>);<br>}</pre>';
+  } else if(sel === 'Inverted stars') {
+    for(let i=5;i>=1;i--){html += '* '.repeat(i).trim() + '<br>'}
+    code = '<pre><span class="kw">for</span>(i=5;i>=1;i--){<br>    <span class="kw">for</span>(j=1;j<=i;j++) <span class="fn">printf</span>(<span class="str">"* "</span>);<br>    <span class="fn">printf</span>(<span class="str">"\\n"</span>);<br>}</pre>';
+  } else {
+    for(let i=1;i<=5;i++){let row='';for(let j=i;j<=5;j++)row+=j+' ';html+=row.trim()+'<br>'}
+    code = '<pre><span class="kw">for</span>(i=1;i<=5;i++){<br>    <span class="kw">for</span>(j=i;j<=5;j++) <span class="fn">printf</span>(<span class="str">"%d "</span>,j);<br>    <span class="fn">printf</span>(<span class="str">"\\n"</span>);<br>}</pre>';
+  }
+  out.innerHTML = html;
+  codeDiv.innerHTML = code;
+}
+generatePattern();
+</script>
